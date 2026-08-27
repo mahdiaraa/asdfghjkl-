@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزئیات بازی | پنل مدیریت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar closed" id="sidebar">
+      <div class="sidebar-logo">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text">
+            <h1>PlaySyncer</h1>
+            <p>پنل مدیریت بازی‌ها</p>
+          </div>
+        </div>
+</div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer"><div class="sidebar-footer-box"><p>نسخه ۱.۰.۰</p><p>پنل مدیریت بازی‌های PlaySyncer</p></div></div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="menu-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+          <div class="header-title"><h2>جزئیات بازی</h2><nav class="breadcrumb"><span>بازی‌ها</span> · <span>جزئیات</span></nav></div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="icon-btn" id="theme-toggle"><span class="theme-icon"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+          <a href="settings.html" class="user-chip"><span class="user-avatar">ادمین</span><span class="user-name">مدیر سیستم</span></a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div id="detail-content"></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function renderDetail() {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const game = games.find(g => g.id === id);
+      const el = document.getElementById('detail-content');
+      if (!game) {
+        el.innerHTML = '<div class="empty-state"><p>بازی یافت نشد.</p><a href="games.html" class="btn-primary" style="margin-top:1rem">بازگشت به لیست</a></div>';
+        return;
+      }
+      const isActive = game.status === 'active';
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1>${game.name}</h1>
+            <p style="font-family:monospace">${game.productId}</p>
+          </div>
+          <a href="games.html" class="btn-ghost">بازگشت به لیست</a>
+        </div>
+
+        <div class="card" style="overflow:hidden;max-width:800px">
+          <div style="position:relative">
+            <img src="${game.image}" alt="${game.name}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block" onerror="this.style.display='none'">
+            <div style="position:absolute;top:1rem;right:1rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+              <span class="badge badge-platform">${platformLabel(game.platform)}</span>
+              <span class="badge ${isActive ? 'badge-active' : 'badge-inactive'}">
+                <span class="badge-dot" style="background:${isActive ? '#34d399' : '#fb7185'}"></span>
+                ${isActive ? 'فعال' : 'غیرفعال'}
+              </span>
+              ${game.pinned ? '<span class="badge" style="background:rgba(99,102,241,0.25);color:#a5b4fc">پین شده</span>' : ''}
+            </div>
+          </div>
+          <div style="padding:1.5rem">
+            <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem">${game.description}</p>
+
+            <div class="game-meta" style="max-width:360px;margin-bottom:0.5rem">
+              <div class="meta-row"><span class="label">شناسه محصول</span><span class="value" style="font-family:monospace">${game.productId}</span></div>
+              <div class="meta-row"><span class="label">پلتفرم</span><span class="value">${platformLabel(game.platform)}</span></div>
+              <div class="meta-row"><span class="label">تعداد اکانت</span><span class="value">${game.accountCount.toLocaleString('fa-IR')}</span></div>
+              <div class="meta-row"><span class="label">وضعیت</span><span class="value">${isActive ? 'فعال' : 'غیرفعال'}</span></div>
+              <div class="meta-row"><span class="label">پین</span><span class="value">${game.pinned ? 'بله' : 'خیر'}</span></div>
+              <div class="meta-row"><span class="label">تاریخ ایجاد</span><span class="value">${formatFaDate(game.createdAt)}</span></div>
+              <div class="meta-row"><span class="label">آخرین به‌روزرسانی</span><span class="value">${formatFaDate(game.updatedAt)}</span></div>
+            </div>
+
+            <!-- تنظیمات بازی: pin/unpin, on/off, edit, delete -->
+            <div class="detail-actions">
+              <button type="button" class="btn-ghost" data-action="toggle-pin" data-id="${game.id}" id="btn-pin">
+                ${game.pinned ? '📌 حذف از پین' : '📌 افزودن به پین'}
+              </button>
+              <button type="button" class="btn-ghost" data-action="toggle-status" data-id="${game.id}" id="btn-status">
+                ${isActive ? '🔴 غیرفعال کردن' : '🟢 فعال کردن'}
+              </button>
+              <button type="button" class="btn-primary" data-edit-game="${game.id}">✏️ ویرایش</button>
+              <button type="button" class="btn-danger" data-action="delete" data-id="${game.id}">🗑️ حذف بازی</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const boot = () => renderDetail();
+      if (window.__psDbReady) boot();
+      else document.addEventListener('ps-db-ready', boot, { once: true });
+    });
+
+    // Re-render detail after pin/status change (without full reload when possible)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'toggle-pin' || action === 'toggle-status') {
+        setTimeout(renderDetail, 50);
+      } else if (action === 'delete') {
+        // handleGameActions already confirms; redirect after delete
+        setTimeout(() => {
+          const id = new URLSearchParams(location.search).get('id');
+          if (!games.find(g => g.id === id)) location.href = 'games.html';
+        }, 100);
+      }
+    });
+  </script>
+</body>
+</html>

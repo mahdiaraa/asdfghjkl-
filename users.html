@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدیریت کاربران | پنل مدیریت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar closed" id="sidebar">
+      <div class="sidebar-logo">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text">
+            <h1>PlaySyncer</h1>
+            <p>پنل مدیریت بازی‌ها</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-box">
+          <p>نسخه ۱.۰.۰</p>
+          <p>پنل مدیریت بازی‌های PlaySyncer — تمامی حقوق محفوظ است.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="باز کردن منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="header-title">
+            <h2>مدیریت کاربران</h2>
+            <nav class="breadcrumb"><span>بازی‌ها</span> · <span>کاربران</span></nav>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="تغییر تم" title="تغییر تم">
+            <span class="theme-icon">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <a href="settings.html" class="user-chip">
+            <span class="user-avatar">ادمین</span>
+            <span class="user-name">مدیر سیستم</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1>مدیریت کاربران</h1>
+            <p>کاربرانی که به پنل دسترسی دارند — نقش‌ها: مدیر / مشاهده‌گر</p>
+          </div>
+          <button type="button" class="btn-primary" id="btn-add-user">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            افزودن کاربر
+          </button>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="table-wrap">
+            <table class="data-table" id="users-table">
+              <thead>
+                <tr>
+                  <th>نام</th>
+                  <th>نام کاربری</th>
+                  <th>نقش</th>
+                  <th>آخرین ورود</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  
+  <!-- Modal افزودن / ویرایش کاربر -->
+  <div class="modal-overlay" id="user-modal" role="dialog" aria-modal="true">
+    <div class="modal modal-lg" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="user-modal-title">افزودن کاربر</h3>
+        <button type="button" class="modal-close" id="user-modal-close" aria-label="بستن">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="user-form" onsubmit="return false;">
+        <input type="hidden" id="edit-user-id" />
+        <div class="form-group">
+          <label for="u-name">نام نمایشی</label>
+          <input type="text" id="u-name" required placeholder="مثلاً علی رضایی" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="u-username">نام کاربری</label>
+          <input type="text" id="u-username" required placeholder="username" autocomplete="off" dir="ltr" />
+        </div>
+        <div class="form-group">
+          <label for="u-password">رمز عبور <span id="pwd-hint" style="font-weight:400;color:var(--text-secondary);font-size:0.8rem">(برای ویرایش خالی بگذارید)</span></label>
+          <input type="password" id="u-password" placeholder="رمز عبور" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label>نقش</label>
+          <div class="custom-select" id="u-role-select" data-value="viewer" style="width:100%;">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox">
+              <span class="cs-label">مشاهده‌گر — بدون مدیریت کاربران</span>
+              <svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-options" role="listbox">
+              <button type="button" class="custom-select-option" data-value="admin">مدیر — دسترسی کامل</button>
+              <button type="button" class="custom-select-option selected" data-value="viewer">مشاهده‌گر — بدون مدیریت کاربران</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="user-modal-cancel">انصراف</button>
+          <button type="button" class="btn-primary" id="user-modal-save">ذخیره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function roleLabel(r) {
+      return r === 'admin' ? 'مدیر' : 'مشاهده‌گر';
+    }
+    function roleBadge(r) {
+      if (r === 'admin') return '<span class="badge badge-success">مدیر</span>';
+      return '<span class="badge badge-muted">مشاهده‌گر</span>';
+    }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString('fa-IR');
+      } catch (_) { return '—'; }
+    }
+    function renderUsers() {
+      const users = loadUsers();
+      const me = getCurrentUser();
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.name || u.username)}</strong></td>
+          <td dir="ltr">${escapeHtml(u.username)}</td>
+          <td>${roleBadge(u.role)}</td>
+          <td>${fmtDate(u.lastLogin)}</td>
+          <td>
+            <button type="button" class="btn-sm btn-secondary" data-edit-user="${u.id}">ویرایش</button>
+            ${u.username !== (me && me.username) ? `<button type="button" class="btn-sm btn-danger" data-del-user="${u.id}">حذف</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+    function escapeHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s || '';
+      return d.innerHTML;
+    }
+
+    function setRoleSelect(role) {
+      const cs = document.getElementById('u-role-select');
+      if (!cs) return;
+      cs.dataset.value = role;
+      const opts = cs.querySelectorAll('.custom-select-option');
+      opts.forEach(o => {
+        o.classList.toggle('selected', o.dataset.value === role);
+        if (o.dataset.value === role) {
+          const label = cs.querySelector('.cs-label');
+          if (label) label.textContent = o.textContent.trim();
+        }
+      });
+    }
+    function bindRoleSelect() {
+      const cs = document.getElementById('u-role-select');
+      if (!cs || cs.dataset.bound) return;
+      cs.dataset.bound = '1';
+      const trigger = cs.querySelector('.custom-select-trigger');
+      const options = cs.querySelectorAll('.custom-select-option');
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.custom-select.open').forEach(o => { if (o !== cs) o.classList.remove('open'); });
+        cs.classList.toggle('open');
+      });
+      options.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          options.forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          cs.dataset.value = opt.dataset.value;
+          const label = cs.querySelector('.cs-label');
+          if (label) label.textContent = opt.textContent.trim();
+          cs.classList.remove('open');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!cs.contains(e.target)) cs.classList.remove('open');
+      });
+    }
+
+    function openUserModal(id) {
+      const modal = document.getElementById('user-modal');
+      const title = document.getElementById('user-modal-title');
+      document.getElementById('edit-user-id').value = id || '';
+      if (id) {
+        title.textContent = 'ویرایش کاربر';
+        const u = loadUsers().find(x => x.id === id);
+        if (!u) return;
+        document.getElementById('u-name').value = u.name || '';
+        document.getElementById('u-username').value = u.username || '';
+        document.getElementById('u-password').value = '';
+        setRoleSelect(u.role || 'viewer');
+        document.getElementById('pwd-hint').style.display = '';
+      } else {
+        title.textContent = 'افزودن کاربر';
+        document.getElementById('u-name').value = '';
+        document.getElementById('u-username').value = '';
+        document.getElementById('u-password').value = '';
+        setRoleSelect('viewer');
+        document.getElementById('pwd-hint').style.display = 'none';
+      }
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeUserModal() {
+      const m=document.getElementById('user-modal'); m.classList.remove('open'); document.body.classList.remove('modal-open');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!requireAuth({ adminOnly: true })) return;
+      renderUsers();
+      bindRoleSelect();
+      document.getElementById('btn-add-user').addEventListener('click', () => openUserModal(null));
+      document.getElementById('user-modal-close').addEventListener('click', closeUserModal);
+      document.getElementById('user-modal-cancel').addEventListener('click', closeUserModal);
+      document.getElementById('user-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'user-modal') closeUserModal();
+      });
+      document.getElementById('user-modal-save').addEventListener('click', () => {
+        const id = document.getElementById('edit-user-id').value;
+        const name = document.getElementById('u-name').value.trim();
+        const username = document.getElementById('u-username').value.trim();
+        const password = document.getElementById('u-password').value;
+        const role = document.getElementById('u-role-select').dataset.value || 'viewer';
+        if (!name || !username) {
+          if (typeof showToast === 'function') showToast('نام و نام کاربری الزامی است');
+          return;
+        }
+        let users = loadUsers();
+        if (id) {
+          const i = users.findIndex(x => x.id === id);
+          if (i < 0) return;
+          if (users.some((x, idx) => idx !== i && x.username === username)) {
+            if (typeof showToast === 'function') showToast('این نام کاربری قبلاً ثبت شده');
+            return;
+          }
+          users[i].name = name;
+          users[i].username = username;
+          users[i].role = role;
+          if (password) users[i].password = password;
+        } else {
+          if (!password) {
+            if (typeof showToast === 'function') showToast('رمز عبور الزامی است');
+            return;
+          }
+          if (users.some(x => x.username === username)) {
+            if (typeof showToast === 'function') showToast('این نام کاربری قبلاً ثبت شده');
+            return;
+          }
+          users.push({
+            id: 'user-' + String(Date.now()).slice(-6),
+            username,
+            password,
+            name,
+            role,
+            createdAt: new Date().toISOString(),
+            lastLogin: null
+          });
+        }
+        saveUsers(users);
+        closeUserModal();
+        renderUsers();
+        if (typeof showToast === 'function') showToast('ذخیره شد');
+      });
+      document.getElementById('users-tbody').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-user]');
+        const delBtn = e.target.closest('[data-del-user]');
+        if (editBtn) openUserModal(editBtn.getAttribute('data-edit-user'));
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-del-user');
+          showConfirm('آیا از حذف این کاربر مطمئن هستید؟', {
+            title: 'حذف کاربر',
+            okText: 'حذف کاربر',
+            danger: true
+          }).then((ok) => {
+            if (!ok) return;
+            let users = loadUsers().filter(x => x.id !== id);
+            saveUsers(users);
+            renderUsers();
+            if (typeof showToast === 'function') showToast('کاربر حذف شد');
+          });
+          return;
+        }
+      });
+      };
+      if (window.__psDbReady) boot();
+      else document.addEventListener('ps-db-ready', boot, { once: true });
+    });
+  </script>
+</body>
+</html>

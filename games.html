@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بازی‌ها | پنل مدیریت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar closed" id="sidebar">
+      <div class="sidebar-logo">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text">
+            <h1>PlaySyncer</h1>
+            <p>پنل مدیریت بازی‌ها</p>
+          </div>
+        </div>
+</div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-box">
+          <p>نسخه ۱.۰.۰</p>
+          <p>پنل مدیریت بازی‌های PlaySyncer — تمامی حقوق محفوظ است.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="باز کردن منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="header-title">
+            <h2>بازی‌ها</h2>
+            <nav class="breadcrumb"><span>بازی‌ها</span></nav>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="تغییر تم" title="تغییر تم">
+            <span class="theme-icon">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <button type="button" class="icon-btn" aria-label="اعلان‌ها">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="badge-dot"></span>
+          </button>
+          <a href="settings.html" class="user-chip">
+            <span class="user-avatar">ادمین</span>
+            <span class="user-name">مدیر سیستم</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1>بازی‌ها</h1>
+            <p>لیست تمام بازی‌های فروشگاه</p>
+          </div>
+          <a href="add-game.html" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            افزودن بازی
+          </a>
+        </div>
+
+        <div class="filters-bar">
+          <input type="search" class="search-input" id="search" placeholder="جستجو بر اساس نام، شناسه یا توضیحات..." />
+          <div class="custom-select" id="filter-platform" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox">
+              <span class="cs-label">همه پلتفرم‌ها</span>
+              <svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-options" role="listbox">
+              <button type="button" class="custom-select-option selected" data-value="all">همه پلتفرم‌ها</button>
+              <button type="button" class="custom-select-option" data-value="PS5">PS5</button>
+              <button type="button" class="custom-select-option" data-value="PS4">PS4</button>
+              <button type="button" class="custom-select-option" data-value="PS4+PS5">PS4 + PS5</button>
+            </div>
+          </div>
+          <div class="custom-select" id="filter-status" data-value="all">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox">
+              <span class="cs-label">همه وضعیت‌ها</span>
+              <svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="custom-select-options" role="listbox">
+              <button type="button" class="custom-select-option selected" data-value="all">همه وضعیت‌ها</button>
+              <button type="button" class="custom-select-option" data-value="active">فعال</button>
+              <button type="button" class="custom-select-option" data-value="inactive">غیرفعال</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alphabet sorter (English A–Z) -->
+        <div class="alphabet-nav" id="alphabet-nav" role="navigation" aria-label="مرتب‌سازی الفبایی"></div>
+
+        <div id="games-container" class="games-grid"></div>
+        <div id="empty" class="empty-state" style="display:none">
+          <p>بازی‌ای یافت نشد.</p>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="صفحه‌بندی" style="display:none"></nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let activeLetter = 'all';
+    let currentPage = 1;
+    const PAGE_SIZE = 30;
+
+    function getFirstLetter(name) {
+      const ch = (name || '').trim().charAt(0).toUpperCase();
+      return /[A-Z]/.test(ch) ? ch : '#';
+    }
+
+    function buildAlphabetNav() {
+      const lettersInData = new Set();
+      games.forEach(g => lettersInData.add(getFirstLetter(g.name)));
+      if (games.some(g => g.pinned)) lettersInData.add('PIN');
+
+      const letters = ['all', 'PIN', ...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), '#'];
+      const nav = document.getElementById('alphabet-nav');
+      nav.innerHTML = letters.map(l => {
+        const label = l === 'all' ? 'همه' : (l === 'PIN' ? '📌' : l);
+        const disabled = l !== 'all' && l !== 'PIN' && !lettersInData.has(l) ? 'disabled' : '';
+        const active = activeLetter === l ? 'active' : '';
+        return `<button type="button" class="alphabet-btn ${active}" data-letter="${l}" ${disabled}>${label}</button>`;
+      }).join('');
+
+      nav.querySelectorAll('.alphabet-btn:not([disabled])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLetter = btn.dataset.letter;
+          currentPage = 1;
+          nav.querySelectorAll('.alphabet-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGamesPage();
+        });
+      });
+    }
+
+    function getFilteredGames() {
+      const q = (document.getElementById('search')?.value || '').trim().toLowerCase();
+      const platform = document.getElementById('filter-platform')?.dataset.value || 'all';
+      const status = document.getElementById('filter-status')?.dataset.value || 'all';
+
+      let list = [...games];
+      if (q) {
+        list = list.filter(g =>
+          g.name.toLowerCase().includes(q) ||
+          g.productId.toLowerCase().includes(q) ||
+          g.description.toLowerCase().includes(q)
+        );
+      }
+      if (platform !== 'all') list = list.filter(g => g.platform === platform);
+      if (status !== 'all') list = list.filter(g => g.status === status);
+
+      if (activeLetter !== 'all') {
+        if (activeLetter === 'PIN') list = list.filter(g => g.pinned);
+        else if (activeLetter === '#') list = list.filter(g => getFirstLetter(g.name) === '#');
+        else list = list.filter(g => getFirstLetter(g.name) === activeLetter);
+      }
+
+      if (activeLetter !== 'all' && activeLetter !== 'PIN') {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+      } else {
+        list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      }
+      return list;
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      const el = document.getElementById('pagination');
+      if (!el) return;
+      if (totalPages <= 1) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+      }
+      el.style.display = 'flex';
+      const from = (currentPage - 1) * PAGE_SIZE + 1;
+      const to = Math.min(currentPage * PAGE_SIZE, totalItems);
+
+      let pages = [];
+      const windowSize = 2;
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= currentPage - windowSize && i <= currentPage + windowSize)) {
+          pages.push(i);
+        } else if (pages[pages.length - 1] !== '…') {
+          pages.push('…');
+        }
+      }
+
+      el.innerHTML = `
+        <div class="pagination-info">صفحه ${currentPage.toLocaleString('fa-IR')} از ${totalPages.toLocaleString('fa-IR')} — نمایش ${from.toLocaleString('fa-IR')} تا ${to.toLocaleString('fa-IR')} از ${totalItems.toLocaleString('fa-IR')} بازی</div>
+        <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="قبلی">‹</button>
+        ${pages.map(p => p === '…'
+          ? '<span class="page-ellipsis">…</span>'
+          : `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" data-page="${p}">${String(p).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])}</button>`
+        ).join('')}
+        <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="بعدی">›</button>
+      `;
+
+      el.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parseInt(btn.dataset.page, 10);
+          if (!p || p < 1 || p > totalPages || p === currentPage) return;
+          currentPage = p;
+          renderGamesPage();
+          document.getElementById('games-container')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderGamesPage() {
+      const list = getFilteredGames();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = list.slice(start, start + PAGE_SIZE);
+
+      const container = document.getElementById('games-container');
+      const empty = document.getElementById('empty');
+      if (list.length === 0) {
+        container.innerHTML = '';
+        empty.style.display = 'block';
+        renderPagination(0, 0);
+      } else {
+        empty.style.display = 'none';
+        container.innerHTML = pageItems.map(gameCardHTML).join('');
+        renderPagination(list.length, totalPages);
+      }
+    }
+
+    function initCustomSelects() {
+      document.querySelectorAll('.custom-select').forEach(cs => {
+        if (cs.dataset.bound) return;
+        cs.dataset.bound = '1';
+        const trigger = cs.querySelector('.custom-select-trigger');
+        const label = cs.querySelector('.cs-label');
+        const options = cs.querySelectorAll('.custom-select-option');
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.custom-select.open').forEach(o => {
+            if (o !== cs) o.classList.remove('open');
+          });
+          cs.classList.toggle('open');
+        });
+
+        options.forEach(opt => {
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            options.forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            cs.dataset.value = opt.dataset.value;
+            label.textContent = opt.textContent.trim();
+            cs.classList.remove('open');
+            currentPage = 1;
+            renderGamesPage();
+          });
+        });
+      });
+
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.custom-select.open').forEach(o => o.classList.remove('open'));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const boot = () => {
+        buildAlphabetNav();
+        initCustomSelects();
+        renderGamesPage();
+        const searchEl = document.getElementById('search');
+        if (searchEl) {
+          const onSearch = debounce(() => {
+            currentPage = 1;
+            renderGamesPage();
+          }, 180);
+          searchEl.addEventListener('input', onSearch);
+        }
+      };
+      if (window.__psDbReady) boot();
+      else document.addEventListener('ps-db-ready', boot, { once: true });
+    });
+  </script>
+</body>
+</html>

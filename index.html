@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaySyncer | پنل مدیریت</title>
+  <script>
+    // ورود اجباری — بدون لاگین هیچ صفحه‌ای دیده نمی‌شود
+    (function () {
+      try {
+        var auth = localStorage.getItem('ps-panel-auth');
+        if (auth) {
+          window.location.replace('games.html');
+        } else {
+          window.location.replace('login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family:sans-serif;text-align:center;margin-top:3rem;color:#94a3b8">در حال انتقال...</p>
+</body>
+</html>

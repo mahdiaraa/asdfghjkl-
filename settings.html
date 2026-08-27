@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تنظیمات | PlaySyncer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar closed" id="sidebar">
+      <div class="sidebar-logo">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div class="logo-text">
+            <h1>PlaySyncer</h1>
+            <p>پنل مدیریت بازی‌ها</p>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-box">
+          <p>نسخه ۱.۰.۰</p>
+          <p>پنل مدیریت بازی‌های PlaySyncer — تمامی حقوق محفوظ است.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="header">
+        <div class="header-left">
+          <button type="button" class="menu-btn" id="menu-btn" aria-label="باز کردن منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="header-title">
+            <h2>تنظیمات</h2>
+            <nav class="breadcrumb"><span>بازی‌ها</span> · <span>تنظیمات</span></nav>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="تغییر تم" title="تغییر تم">
+            <span class="theme-icon">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <a href="settings.html" class="user-chip">
+            <span class="user-avatar">ادمین</span>
+            <span class="user-name">مدیر سیستم</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div>
+            <h1>تنظیمات</h1>
+            <p>ظاهر، فروشگاه و حساب کاربری</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- تم -->
+          <div class="settings-card">
+            <h3>تم ظاهری</h3>
+            <p class="desc">حالت روشن یا تاریک رابط کاربری</p>
+            <div class="theme-picker">
+              <button type="button" class="theme-option" data-theme="dark" id="theme-opt-dark">
+                <div class="theme-preview dark-prev"></div>
+                <span>تاریک</span>
+              </button>
+              <button type="button" class="theme-option" data-theme="light" id="theme-opt-light">
+                <div class="theme-preview light-prev"></div>
+                <span>روشن</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- فروشگاه -->
+          <div class="settings-card">
+            <h3>فروشگاه</h3>
+            <p class="desc">تنظیمات عمومی فروشگاه</p>
+            <div class="form-group" style="margin-bottom:0.85rem">
+              <label for="shop-name">نام فروشگاه</label>
+              <input type="text" id="shop-name" class="form-input" value="PlaySyncer Store" />
+            </div>
+            <div class="form-group" style="margin-bottom:0.85rem">
+              <label for="shop-currency">واحد پول</label>
+              <input type="text" id="shop-currency" class="form-input" value="تومان" />
+            </div>
+            <div class="settings-row">
+              <span style="font-size:0.875rem;color:var(--text-secondary)">نمایش بازی‌های غیرفعال</span>
+              <button type="button" class="toggle-switch on" data-toggle="show-inactive"></button>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:1rem" id="save-shop">ذخیره تنظیمات فروشگاه</button>
+          </div>
+
+          <!-- حساب -->
+          <div class="settings-card">
+            <h3>حساب کاربری</h3>
+            <p class="desc">خروج از پنل مدیریت</p>
+            <div class="settings-row">
+              <span style="font-size:0.875rem;color:var(--text-secondary)">پایان نشست فعلی</span>
+              <button type="button" class="btn-danger" id="logout-btn">خروج از حساب</button>
+            </div>
+          </div>
+
+          <!-- درباره -->
+          <div class="settings-card">
+            <h3>درباره</h3>
+            <p class="desc">نسخه و اطلاعات برند</p>
+            <div class="settings-row">
+              <span style="font-size:0.875rem;color:var(--text-secondary)">نسخه پنل</span>
+              <span style="font-weight:600">۱.۰.۰</span>
+            </div>
+            <div class="settings-row">
+              <span style="font-size:0.875rem;color:var(--text-secondary)">برند</span>
+              <span style="font-weight:600;color:#038EAF">PlaySyncer</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme picker
+      function syncThemeOptions() {
+        const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+        document.querySelectorAll('.theme-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.theme === current);
+        });
+      }
+      syncThemeOptions();
+      document.querySelectorAll('.theme-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.theme;
+          if (theme === 'light') {
+            document.documentElement.classList.add('light');
+            localStorage.setItem(THEME_KEY, 'light');
+          } else {
+            document.documentElement.classList.remove('light');
+            localStorage.setItem(THEME_KEY, 'dark');
+          }
+          syncThemeOptions();
+          if (typeof showToast === 'function') showToast('تم تغییر کرد');
+        });
+      });
+
+      // Toggles
+      document.querySelectorAll('.toggle-switch').forEach(btn => {
+        const key = 'ps-set-' + btn.dataset.toggle;
+        const saved = localStorage.getItem(key);
+        if (saved === '1') btn.classList.add('on');
+        if (saved === '0') btn.classList.remove('on');
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('on');
+          localStorage.setItem(key, btn.classList.contains('on') ? '1' : '0');
+          if (typeof showToast === 'function') showToast('تنظیم ذخیره شد');
+        });
+      });
+
+      // Shop
+      document.getElementById('save-shop')?.addEventListener('click', () => {
+        localStorage.setItem('ps-shop-name', document.getElementById('shop-name').value);
+        localStorage.setItem('ps-shop-currency', document.getElementById('shop-currency').value);
+        if (typeof showToast === 'function') showToast('تنظیمات فروشگاه ذخیره شد');
+      });
+      const sn = localStorage.getItem('ps-shop-name');
+      const sc = localStorage.getItem('ps-shop-currency');
+      if (sn) document.getElementById('shop-name').value = sn;
+      if (sc) document.getElementById('shop-currency').value = sc;
+    });
+  </script>
+</body>
+</html>
